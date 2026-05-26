@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -l select=1:ncpus=4:mem=32gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=04:00:00
+#PBS -N ppg_dl
+#PBS -o /rds/general/user/ys5320/home/ppg_project/logs/dl_train.log
+#PBS -e /rds/general/user/ys5320/home/ppg_project/logs/dl_train.err
+
+cd /rds/general/user/ys5320/home/ppg_project
+
+source /rds/general/user/ys5320/home/anaconda3/etc/profile.d/conda.sh
+conda activate eeg
+
+python 03_dl_hr_estimation.py
